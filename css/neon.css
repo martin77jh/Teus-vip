@@ -1,0 +1,179 @@
+body {
+  background: #050816;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Contenedor */
+.neon-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  padding: 40px;
+}
+
+/* Estilo base de todos los botones */
+.neon-btn {
+  position: relative;
+  display: inline-block;
+  padding: 12px 28px;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 14px;
+  color: #fff;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  overflow: hidden;
+  transition: 0.3s ease;
+  background: transparent;
+}
+
+/* Glow base y animación */
+.neon-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: 0.3s ease;
+  filter: blur(10px);
+  z-index: -1;
+}
+
+.neon-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* ===== Botón 1: cyan ===== */
+.btn-1 {
+  border-color: #00f5ff;
+  box-shadow:
+    0 0 8px #00f5ff,
+    0 0 16px #00f5ff,
+    0 0 24px rgba(0, 245, 255, 0.6);
+}
+
+.btn-1::before {
+  background: radial-gradient(circle, rgba(0,245,255,0.9), transparent 60%);
+}
+
+.btn-1:hover {
+  box-shadow:
+    0 0 12px #00f5ff,
+    0 0 24px #00f5ff,
+    0 0 40px rgba(0, 245, 255, 0.9);
+}
+
+.btn-1:hover::before {
+  opacity: 1;
+}
+
+/* ===== Botón 2: magenta ===== */
+.btn-2 {
+  border-color: #ff00ff;
+  box-shadow:
+    0 0 8px #ff00ff,
+    0 0 20px rgba(255, 0, 255, 0.7);
+}
+
+.btn-2::before {
+  background: radial-gradient(circle, rgba(255,0,255,0.9), transparent 60%);
+}
+
+.btn-2:hover {
+  box-shadow:
+    0 0 12px #ff00ff,
+    0 0 30px #ff00ff,
+    0 0 45px rgba(255, 0, 255, 0.95);
+}
+
+.btn-2:hover::before {
+  opacity: 1;
+}
+
+/* ===== Botón 3: verde neon con pulso ===== */
+.btn-3 {
+  border-color: #39ff14;
+  box-shadow:
+    0 0 8px #39ff14,
+    0 0 18px rgba(57, 255, 20, 0.7);
+  animation: pulse-green 1.8s infinite alternate;
+}
+
+.btn-3::before {
+  background: radial-gradient(circle, rgba(57,255,20,0.9), transparent 60%);
+}
+
+.btn-3:hover {
+  box-shadow:
+    0 0 12px #39ff14,
+    0 0 28px #39ff14,
+    0 0 40px rgba(57, 255, 20, 0.95);
+}
+
+.btn-3:hover::before {
+  opacity: 1;
+}
+
+@keyframes pulse-green {
+  from {
+    box-shadow:
+      0 0 6px #39ff14,
+      0 0 14px rgba(57, 255, 20, 0.5);
+  }
+  to {
+    box-shadow:
+      0 0 12px #39ff14,
+      0 0 26px rgba(57, 255, 20, 0.9);
+  }
+}
+
+/* ===== Botón 4: azul–morado gradiente ===== */
+.btn-4 {
+  background: linear-gradient(120deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1));
+  border-image: linear-gradient(120deg, #00f5ff, #ff00ff) 1;
+  box-shadow:
+    0 0 10px #00f5ff,
+    0 0 18px #ff00ff;
+}
+
+.btn-4::before {
+  background: radial-gradient(circle, rgba(0,245,255,0.8), transparent 30%),
+              radial-gradient(circle, rgba(255,0,255,0.7), transparent 60%);
+}
+
+.btn-4:hover {
+  box-shadow:
+    0 0 14px #00f5ff,
+    0 0 26px #ff00ff,
+    0 0 40px rgba(255, 0, 255, 0.9);
+}
+
+.btn-4:hover::before {
+  opacity: 1;
+}
+
+/* ===== Botón 5: naranja–rosa con glow suave ===== */
+.btn-5 {
+  background: linear-gradient(135deg, rgba(255, 94, 0, 0.15), rgba(255, 0, 102, 0.15));
+  border-image: linear-gradient(135deg, #ff5e00, #ff0066) 1;
+  box-shadow:
+    0 0 8px #ff5e00,
+    0 0 18px rgba(255, 0, 102, 0.7);
+}
+
+.btn-5::before {
+  background: radial-gradient(circle, rgba(255,94,0,0.85), transparent 40%);
+}
+
+.btn-5:hover {
+  box-shadow:
+    0 0 12px #ff5e00,
+    0 0 26px #ff0066,
+    0 0 38px rgba(255, 0, 102, 0.9);
+}
+
+.btn-5:hover::before {
+  opacity: 1;
+}
