@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transformación de texto</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <!-- Custom Styles -->
+  <style>
+  background: url('https://i.postimg.cc/vm0B75Rd/JTL.png') no-repeat center center fixed;
+background-size: cover;
+    body {
+      background-color: #F0FFF0;
+    }
+
+    .btn {
+      background-color: #00FFFF;
+      color: #000000;
+      margin-right: 5px;
+    }
+
+    #inputText {
+      height: 200px;
+    }
+
+    .btn-container {
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    #downloadLink {
+      background-color: #F0FFF0;
+      color: #F0FFF0;
+    }
+  </style><head>
+  <meta charset="UTF-8">
+  <title>Mi Página</title>
+  <style>
+    body {
+      background: url('https://i.postimg.cc/6p53YFjN/e54d504c2a9c390c670326048bf7d282.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+<!-- Main Content -->
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-6">
+      <h2>€ĐIŦØŘ Đ€ ĆØΜβØŞ
+</h2>
+      <!-- Textarea for input -->
+      <textarea id="inputText" class="form-control" placeholder="ᵖᵉᵍᵃ ᵒ ᵉˡᶤᵍᵉ ᵘᶰ ᵃʳᶜʰᶤᵛᵒ ᶜᵒᶰ ᵛᵃʳᶤᵃˢ ˡᶤᶰᵉᵃˢ"></textarea>
+      <!-- File input for uploading -->
+      <input type="file" id="fileInput" class="form-control-file mt-2" multiple>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 20px;">
+  <a
+      <!-- Transformation Buttons -->
+      <div class="btn-container d-flex mt-2">
+        <button class="btn btn-primary" onclick="removeDuplicates()"><i class="fas fa-undo"></i> 𝐑𝐄𝐌𝐎𝐕𝐄𝐑 𝐃𝐔𝐏𝐋𝐈𝐂𝐀𝐃𝐎𝐒</button>
+        </div></div>
+<div class="poster">
+<a href="#"><h4 class="alignleft"></h4><h4 class="alignright"></h4></a></div>
+<div class="scrollmenu">
+        <button class="btn btn-secondary" onclick="toUppercase()"><i class="fas fa-font"></i>𝐌𝐀𝐘𝐔𝐒𝐂𝐔𝐋𝐀𝐒</button>
+        
+        <button class="btn btn-secondary" onclick="toLowercase()"><i class="fas fa-font"></i>𝐌𝐈𝐍𝐔𝐒𝐂𝐔𝐋𝐀𝐒</button>
+        <button class="btn btn-secondary" onclick="capitalizeFirstLetter()"><i class="fas fa-font"></i>𝐏𝐎𝐍𝐄𝐑 𝐄𝐍 𝐌𝐀𝐘𝐔𝐒𝐂𝐔𝐋𝐀 𝐋𝐀 𝐏𝐑𝐈𝐌𝐄𝐑𝐀 𝐋𝐄𝐓𝐑𝐀</button>
+        <button class="btn btn-secondary" onclick="removeNumbers()"><i class="fas fa-eraser"></i>𝐄𝐋𝐈𝐌𝐈𝐍𝐀𝐑 𝐍𝐔𝐌𝐄𝐑𝐎𝐒</button>
+        <button class="btn btn-secondary" onclick="removeCommas()"><i class="fas fa-eraser"></i>𝐄𝐋𝐈𝐌𝐈𝐍𝐀𝐑 𝐂𝐎𝐌𝐀𝐒</button>
+        <button class="btn btn-secondary" onclick="removeAccents()"><i class="fas fa-eraser"></i>𝐄𝐋𝐈𝐌𝐈𝐍𝐀𝐑 𝐀𝐒𝐄𝐍𝐓𝐎𝐒</button>
+        <button class="btn btn-secondary" onclick="removeDots()"><i class="fas fa-eraser"></i>𝐐𝐔𝐈𝐓𝐀𝐑 𝐏𝐔𝐍𝐓𝐎𝐒</button>
+        <button class="btn btn-secondary" onclick="removeQuotes()"><i class="fas fa-eraser"></i>𝐄𝐋𝐈𝐌𝐈𝐍𝐀𝐑 𝐂𝐎𝐌𝐈𝐋𝐋𝐀𝐒</button>
+        <button class="btn btn-secondary" onclick="removeBrackets()"><i class="fas fa-eraser"></i>𝐐𝐔𝐈𝐓𝐀𝐑 𝐂𝐎𝐑𝐂𝐇𝐄𝐓𝐄𝐒</button>
+        <button class="btn btn-secondary" onclick="removeSpecialChars()"><i class="fas fa-eraser"></i>𝐄𝐋𝐈𝐌𝐈𝐍𝐀𝐑 𝐂𝐀𝐑𝐀𝐂𝐓𝐄𝐑𝐄𝐒 𝐄𝐒𝐏𝐄𝐂𝐈𝐀𝐋𝐄𝐒</button>
+        <button class="btn btn-secondary" onclick="removeLastLetter()"><i class="fas fa-eraser"></i>𝐄𝐋𝐈𝐌𝐈𝐍𝐀𝐑 𝐋𝐀 𝐔𝐋𝐓𝐈𝐌𝐀 𝐋𝐄𝐓𝐑𝐀</button>
+        <button class="btn btn-secondary" onclick="mergeFiles()"><i class="fas fa-compress"></i>𝐅𝐔𝐒𝐈𝐎𝐍𝐀𝐑 𝐀𝐑𝐂𝐇𝐈𝐕𝐎</button>
+        <button class="btn btn-secondary" onclick="shuffleLines()"><i class="fas fa-random"></i>𝐋𝐈𝐍𝐄𝐀𝐒 𝐁𝐀𝐑𝐀𝐉𝐀𝐃𝐀𝐒</button>
+      </div>
+      <!-- Download Button -->
+      <a id="downloadLink" class="btn btn-success mt-2" style="display: none;" download="cleaned_text.txt"><i class="fas fa-download"></i>𝐃𝐄𝐒𝐂𝐀𝐑𝐆𝐀𝐑</a>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript Section -->
+<script>
+  // Function to handle file input change
+  document.getElementById('fileInput').addEventListener('change', function(event) {
+    const files = event.target.files;
+    const reader = new FileReader();
+    let mergedText = '';
+
+    for (const file of files) {
+      reader.onload = function(e) {
+        const text = e.target.result;
+        mergedText += text + '\n';
+        document.getElementById('inputText').value = mergedText;
+      };
+
+      reader.readAsText(file);
+    }
+  });
+
+  // Function to update download button
+  function updateDownloadButton() {
+    const cleanedText = document.getElementById('inputText').value;
+    const downloadLink = document.getElementById('downloadLink');
+    downloadLink.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(cleanedText);
+    downloadLink.style.display = 'block';
+  }
+
+  // Function to remove duplicate lines
+  function removeDuplicates() {
+    const inputText = document.getElementById('inputText').value;
+    const lines = inputText.split('\n').map(line => line.trim()).filter(line => line !== '');
+    const uniqueLines = Array.from(new Set(lines));
+    const cleanedText = uniqueLines.join('\n');
+    
+    document.getElementById('inputText').value = cleanedText;
+    
+    updateDownloadButton();
+  }
+
+  // Function to convert text to uppercase
+  function toUppercase() {
+    const inputText = document.getElementById('inputText').value;
+    document.getElementById('inputText').value = inputText.toUpperCase();
+    
+    updateDownloadButton();
+  }
+
+  // Function to convert text to lowercase
+  function toLowercase() {
+    const inputText = document.getElementById('inputText').value;
+    document.getElementById('inputText').value = inputText.toLowerCase();
+    
+    updateDownloadButton();
+  }
+
+  // Function to capitalize first letter of each line
+  function capitalizeFirstLetter() {
+    const inputText = document.getElementById('inputText').value;
+    const lines = inputText.split('\n').map(line => line.trim());
+    const capitalizedLines = lines.map(line => line.charAt(0).toUpperCase() + line.slice(1));
+    document.getElementById('inputText').value = capitalizedLines.join('\n');
+    
+    updateDownloadButton();
+  }
+
+  // Function to remove numbers
+  function removeNumbers() {
+    const inputText = document.getElementById('inputText').value;
+    document.getElementById('inputText').value = inputText.replace(/[0-9]/g, '');
+    
+    updateDownloadButton();
+  }
+
+  // Function to remove commas
+  function removeCommas() {
+    const inputText = document.getElementById('inputText').value;
+    document.getElementById('inputText').value = inputText.replace(/,/g, '');
+    
+    updateDownloadButton();
+  }
+
+  // Function to remove accents
+  function removeAccents() {
+    const inputText = document.getElementById('inputText').value;
+    document.getElementById('inputText').value = inputText.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    
+    updateDownloadButton();
+  }
+
+  // Function to remove dots
+  function removeDots() {
+    const inputText = document.getElementById('inputText').value;
+    document.getElementById('inputText').value = inputText.replace(/\./g, '');
+    
+    updateDownloadButton();
+  }
+
+  // Function to remove quotes
+  function removeQuotes() {
+    const inputText = document.getElementById('inputText').value;
+    document.getElementById('inputText').value = inputText.replace(/["']/g, '');
+    
+    updateDownloadButton();
+  }
+
+  // Function to remove brackets
+  function removeBrackets() {
+    const inputText = document.getElementById('inputText').value;
+    document.getElementById('inputText').value = inputText.replace(/[\[\]]/g, '');
+    
+    updateDownloadButton();
+  }
+
+  // Function to remove special characters
+  function removeSpecialChars() {
+    const inputText = document.getElementById('inputText').value;
+    document.getElementById('inputText').value = inputText.replace(/[^\w\s]/g, '');
+    
+    updateDownloadButton();
+  }
+
+  // Function to remove last letter of each line
+  function removeLastLetter() {
+    const inputText = document.getElementById('inputText').value;
+    const lines = inputText.split('\n').map(line => line.trim());
+    const shortenedLines = lines.map(line => line.slice(0, -1));
+    document.getElementById('inputText').value = shortenedLines.join('\n');
+    
+    updateDownloadButton();
+  }
+
+  // Function to merge uploaded files
+  function mergeFiles() {
+    const files = document.getElementById('fileInput').files;
+    const reader = new FileReader();
+    let mergedText = '';
+
+    for (const file of files) {
+      reader.onload = function(e) {
+        const text = e.target.result;
+        mergedText += text + '\n';
+        document.getElementById('inputText').value = mergedText;
+        updateDownloadButton();
+      };
+
+      reader.readAsText(file);
+    }
+  }
+
+  // Function to shuffle lines randomly
+  function shuffleLines() {
+    const inputText = document.getElementById('inputText').value;
+    const lines = inputText.split('\n');
+    for (let i = lines.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [lines[i], lines[j]] = [lines[j], lines[i]];
+    }
+    document.getElementById('inputText').value = lines.join('\n');
+    updateDownloadButton();
+  }
+</script>
+
+<div class="footer">
+  </div></div>
+<div class="poster">
+<a href="#"><h4 class="alignleft"></h4><h4 class="alignright"></h4></a></div>
+<div class="scrollmenu">
+ 
+ 
+<footer style="background: transparent; padding: 30px 0; text-align: center;">
+  <p style="color: #ffffff; font-family: Arial;">ESCRÍBENOS</p>
+
+  <div style="display: flex; justify-content: center; gap: 20px; margin: 15px 0;">
+    <!-- WhatsApp -->
+    <a href="https://wa.me/3186892091" target="_blank" title="WhatsApp">
+      <img src="https://i.postimg.cc/TPpRvy43/logo-whatsapp-telephone-handset-icon-143174-1.png" alt="WhatsApp" />
+    </a>
+
+    <!-- Telegram -->
+    <a href="https://t.me/@JJNAVAS9" target="_blank" title="Telegram">
+      <img src="https://i.postimg.cc/HszHJ4GL/telegram-icon-icons-com-53603.png" alt="Telegram" />
+    </a>
+  </div>
+
+  <p style="font-size: 12px; color: #aaa; font-family: Arial;">©Todos los derechos reservados.</p>
+</footer>
+
+</div>
+</html>
+</body>
+</html>

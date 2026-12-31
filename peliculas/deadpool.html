@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Splash Screen</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .video-container {
+      transition: opacity 0.5s ease-out;
+    }
+    
+    .video-container.fade-out {
+      opacity: 0;
+    }
+    
+    .login-container {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease-out;
+    }
+    
+    .login-container.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .input-field {
+      transition: all 0.3s ease;
+    }
+    
+    .input-field:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+    
+    .login-button {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .login-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .login-button:active {
+      transform: translateY(0);
+    }
+    
+    .wave-animation {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transform: translateX(-100%);
+    }
+    
+    .login-button:hover .wave-animation {
+      animation: wave 0.6s ease-out;
+    }
+    
+    @keyframes wave {
+      to {
+        transform: translateX(100%);
+      }
+    }
+    
+    .skip-button {
+      transition: all 0.3s ease;
+    }
+    
+    .skip-button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full m-0 p-0">
+  <main class="h-full w-full overflow-auto"><!-- Video Container -->
+   <div id="videoContainer" class="video-container h-full w-full flex flex-col items-center justify-center relative">
+    <div class="w-full max-w-4xl px-6">
+     <h1 id="videoTitle" class="text-center mb-8 font-bold"></h1><!-- Video Placeholder (SVG illustration) -->
+     <div class="relative rounded-2xl overflow-hidden shadow-2xl mb-6">
+      <svg viewbox="0 0 800 450" class="w-full h-auto"><defs>
+        <lineargradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+         <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+        </lineargradient>
+        <lineargradient id="playGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.9" />
+         <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.7" />
+        </lineargradient>
+       </defs> <!-- Background --> <rect width="800" height="450" fill="url(#bgGradient)" /> <!-- Animated circles --> <circle cx="150" cy="100" r="60" fill="rgba(255,255,255,0.1)">
+        <animate attributename="r" values="60;80;60" dur="3s" repeatcount="indefinite" />
+        <animate attributename="opacity" values="0.1;0.2;0.1" dur="3s" repeatcount="indefinite" />
+       </circle> <circle cx="650" cy="350" r="80" fill="rgba(255,255,255,0.1)">
+        <animate attributename="r" values="80;100;80" dur="4s" repeatcount="indefinite" />
+        <animate attributename="opacity" values="0.1;0.2;0.1" dur="4s" repeatcount="indefinite" />
+       </circle> <!-- Play button --> <circle id="playButton" cx="400" cy="225" r="50" fill="url(#playGradient)" style="cursor: pointer;">
+        <animate attributename="r" values="50;55;50" dur="2s" repeatcount="indefinite" />
+       </circle> <polygon id="playIcon" points="385,210 385,240 415,225" fill="#667eea" style="cursor: pointer;" />
+      </svg>
+     </div>
+     <div class="text-center"><button id="skipButton" class="skip-button px-6 py-3 rounded-full font-semibold text-sm"> Saltar Video → </button>
+     </div>
+    </div><!-- Progress bar -->
+    <div class="absolute bottom-0 left-0 w-full h-1">
+     <div id="progressBar" class="h-full transition-all duration-100" style="width: 0%;"></div>
+    </div>
+   </div><!-- Login Container -->
+   <div id="loginContainer" class="login-container hidden h-full w-full flex items-center justify-center">
+    <div class="w-full max-w-md px-6">
+     <div class="rounded-3xl shadow-2xl p-8">
+      <div class="text-center mb-8"><!-- App Icon -->
+       <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl mb-4">
+        <svg width="60" height="60" viewbox="0 0 60 60" fill="none"><rect width="60" height="60" rx="15" fill="url(#iconGradient)" /> <defs>
+          <lineargradient id="iconGradient" x1="0" y1="0" x2="60" y2="60">
+           <stop offset="0%" style="stop-color:#667eea" />
+           <stop offset="100%" style="stop-color:#764ba2" />
+          </lineargradient>
+         </defs> <path d="M30 15L40 25L30 35L20 25L30 15Z" fill="white" opacity="0.9" /> <path d="M30 25L40 35L30 45L20 35L30 25Z" fill="white" opacity="0.6" />
+        </svg>
+       </div>
+       <h2 id="loginTitle" class="font-bold mb-2"></h2>
+       <p id="loginSubtitle" class="opacity-70"></p>
+      </div>
+      <form id="loginForm" class="space-y-4">
+       <div><label for="email" class="block text-sm font-semibold mb-2">Correo Electrónico</label> <input type="email" id="email" name="email" class="input-field w-full px-4 py-3 rounded-xl border-2 outline-none" placeholder="tu@email.com" required>
+       </div>
+       <div><label for="password" class="block text-sm font-semibold mb-2">Contraseña</label> <input type="password" id="password" name="password" class="input-field w-full px-4 py-3 rounded-xl border-2 outline-none" placeholder="••••••••" required>
+       </div>
+       <div class="flex items-center justify-between text-sm"><label class="flex items-center cursor-pointer"> <input type="checkbox" class="mr-2 rounded"> <span>Recordarme</span> </label> <a href="#" class="font-semibold hover:underline">¿Olvidaste tu contraseña?</a>
+       </div><button type="submit" id="loginButton" class="login-button w-full py-4 rounded-xl font-bold text-lg relative overflow-hidden"> <span class="wave-animation"></span> <span class="relative z-10" id="buttonText"></span> </button>
+      </form>
+      <div class="mt-6 text-center text-sm"><span class="opacity-70">¿No tienes cuenta?</span> <a href="#" class="font-semibold ml-1 hover:underline">Regístrate</a>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <script>
+    const defaultConfig = {
+      background_color: "#0f172a",
+      surface_color: "#1e293b",
+      text_color: "#f1f5f9",
+      primary_action_color: "#667eea",
+      secondary_action_color: "#8b5cf6",
+      font_family: "Poppins",
+      font_size: 16,
+      video_title: "Bienvenido a nuestra aplicación",
+      login_title: "Iniciar Sesión",
+      login_subtitle: "Ingresa tus credenciales para continuar",
+      button_text: "Entrar"
+    };
+
+    let isVideoPlaying = false;
+    let videoProgress = 0;
+    const videoDuration = 5000; // 5 seconds simulation
+
+    function showLoginScreen() {
+      const videoContainer = document.getElementById('videoContainer');
+      const loginContainer = document.getElementById('loginContainer');
+      
+      videoContainer.classList.add('fade-out');
+      
+      setTimeout(() => {
+        videoContainer.classList.add('hidden');
+        loginContainer.classList.remove('hidden');
+        setTimeout(() => {
+          loginContainer.classList.add('show');
+        }, 50);
+      }, 500);
+    }
+
+    function startVideoPlayback() {
+      if (isVideoPlaying) return;
+      
+      isVideoPlaying = true;
+      const progressBar = document.getElementById('progressBar');
+      const startTime = Date.now();
+      
+      function updateProgress() {
+        if (!isVideoPlaying) return;
+        
+        const elapsed = Date.now() - startTime;
+        videoProgress = Math.min((elapsed / videoDuration) * 100, 100);
+        progressBar.style.width = videoProgress + '%';
+        
+        if (videoProgress >= 100) {
+          showLoginScreen();
+        } else {
+          requestAnimationFrame(updateProgress);
+        }
+      }
+      
+      updateProgress();
+    }
+
+    document.getElementById('playButton').addEventListener('click', startVideoPlayback);
+    document.getElementById('playIcon').addEventListener('click', startVideoPlayback);
+    
+    document.getElementById('skipButton').addEventListener('click', (e) => {
+      e.preventDefault();
+      isVideoPlaying = false;
+      showLoginScreen();
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      
+      // Simulate login
+      const button = document.getElementById('loginButton');
+      const buttonText = document.getElementById('buttonText');
+      const originalText = buttonText.textContent;
+      
+      button.disabled = true;
+      buttonText.textContent = 'Iniciando...';
+      
+      setTimeout(() => {
+        button.disabled = false;
+        buttonText.textContent = originalText;
+        
+        // Show success message inline
+        const form = document.getElementById('loginForm');
+        const successMsg = document.createElement('div');
+        successMsg.className = 'mt-4 p-4 rounded-xl text-center font-semibold';
+        successMsg.style.backgroundColor = defaultConfig.primary_action_color;
+        successMsg.style.color = defaultConfig.surface_color;
+        successMsg.textContent = '✓ Inicio de sesión exitoso';
+        form.appendChild(successMsg);
+        
+        setTimeout(() => {
+          successMsg.remove();
+        }, 3000);
+      }, 1500);
+    });
+
+    async function onConfigChange(config) {
+      const baseSize = config.font_size || defaultConfig.font_size;
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'system-ui, -apple-system, sans-serif';
+      
+      // Update colors
+      document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      
+      const videoContainer = document.getElementById('videoContainer');
+      videoContainer.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      
+      const loginContainer = document.getElementById('loginContainer');
+      loginContainer.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      
+      // Video title
+      const videoTitle = document.getElementById('videoTitle');
+      videoTitle.textContent = config.video_title || defaultConfig.video_title;
+      videoTitle.style.color = config.text_color || defaultConfig.text_color;
+      videoTitle.style.fontSize = `${baseSize * 2}px`;
+      videoTitle.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      
+      // Skip button
+      const skipButton = document.getElementById('skipButton');
+      skipButton.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
+      skipButton.style.color = config.text_color || defaultConfig.text_color;
+      skipButton.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      skipButton.style.fontSize = `${baseSize * 0.875}px`;
+      
+      // Progress bar
+      const progressBar = document.getElementById('progressBar');
+      progressBar.style.backgroundColor = config.primary_action_color || defaultConfig.primary_action_color;
+      
+      // Login container surface
+      const loginSurface = loginContainer.querySelector('.rounded-3xl');
+      loginSurface.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
+      
+      // Login title
+      const loginTitle = document.getElementById('loginTitle');
+      loginTitle.textContent = config.login_title || defaultConfig.login_title;
+      loginTitle.style.color = config.text_color || defaultConfig.text_color;
+      loginTitle.style.fontSize = `${baseSize * 1.875}px`;
+      loginTitle.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      
+      // Login subtitle
+      const loginSubtitle = document.getElementById('loginSubtitle');
+      loginSubtitle.textContent = config.login_subtitle || defaultConfig.login_subtitle;
+      loginSubtitle.style.color = config.text_color || defaultConfig.text_color;
+      loginSubtitle.style.fontSize = `${baseSize}px`;
+      loginSubtitle.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      
+      // Form labels and text
+      const labels = loginContainer.querySelectorAll('label');
+      labels.forEach(label => {
+        label.style.color = config.text_color || defaultConfig.text_color;
+        label.style.fontSize = `${baseSize * 0.875}px`;
+        label.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      });
+      
+      const formText = loginContainer.querySelectorAll('span, a');
+      formText.forEach(text => {
+        text.style.color = config.text_color || defaultConfig.text_color;
+        text.style.fontSize = `${baseSize * 0.875}px`;
+        text.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      });
+      
+      // Input fields
+      const inputs = loginContainer.querySelectorAll('input[type="email"], input[type="password"]');
+      inputs.forEach(input => {
+        input.style.backgroundColor = config.background_color || defaultConfig.background_color;
+        input.style.color = config.text_color || defaultConfig.text_color;
+        input.style.borderColor = config.primary_action_color || defaultConfig.primary_action_color;
+        input.style.fontSize = `${baseSize}px`;
+        input.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      });
+      
+      // Login button
+      const loginButton = document.getElementById('loginButton');
+      const buttonText = document.getElementById('buttonText');
+      buttonText.textContent = config.button_text || defaultConfig.button_text;
+      loginButton.style.backgroundColor = config.primary_action_color || defaultConfig.primary_action_color;
+      loginButton.style.color = config.surface_color || defaultConfig.surface_color;
+      loginButton.style.fontSize = `${baseSize * 1.125}px`;
+      loginButton.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      
+      // Links hover color
+      const links = loginContainer.querySelectorAll('a');
+      links.forEach(link => {
+        link.style.color = config.secondary_action_color || defaultConfig.secondary_action_color;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["video_title", config.video_title || defaultConfig.video_title],
+          ["login_title", config.login_title || defaultConfig.login_title],
+          ["login_subtitle", config.login_subtitle || defaultConfig.login_subtitle],
+          ["button_text", config.button_text || defaultConfig.button_text]
+        ])
+      });
+    }
+
+    // Initialize
+    onConfigChange(window.elementSdk ? window.elementSdk.config : defaultConfig);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bb09f42a5d6b6ac',t:'MTc2NzkyNjk3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
